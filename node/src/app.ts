@@ -24,7 +24,8 @@ const CAMPOS_OBLIGATORIOS = ['fecha', 'local', 'visitante']
 
 const ERROR_CAMPO_FALTANTE = 'Falta el campo'
 const ERROR_FECHA_INVALIDA = 'La fecha debe ser un entero mayor o igual a 1'
-const ERROR_GOLES_INVALIDOS = 'Los goles deben venir ambos o ninguno, como enteros mayores o iguales a 0'
+const ERROR_GOL_FALTANTE = 'Falta un gol: golesLocal y golesVisitante deben venir ambos o ninguno'
+const ERROR_GOLES_INVALIDOS = 'Los goles deben ser enteros mayores o iguales a 0'
 const ERROR_EQUIPO_INEXISTENTE = 'El equipo no existe'
 const ERROR_MISMO_EQUIPO = 'El local y el visitante deben ser distintos'
 const ERROR_FECHA_OCUPADA = 'Un equipo ya juega en esa fecha'
@@ -65,6 +66,7 @@ function validarFecha(cuerpo: Cuerpo): string | undefined {
 function validarGoles(cuerpo: Cuerpo): string | undefined {
   const goles = [cuerpo.golesLocal, cuerpo.golesVisitante]
   if (goles.every((gol) => gol == null)) return undefined
+  if (goles.some((gol) => gol == null)) return ERROR_GOL_FALTANTE
   return goles.every((gol) => esEnteroDesde(gol, GOLES_MINIMOS)) ? undefined : ERROR_GOLES_INVALIDOS
 }
 
