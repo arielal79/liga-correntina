@@ -1,7 +1,7 @@
 # Partidos: cargar y consultar
 
 **Módulo:** node
-**Estado:** aprobada
+**Estado:** implementada
 
 ## Problema
 La liga no puede cargar partidos nuevos ni consultar el calendario de un equipo.

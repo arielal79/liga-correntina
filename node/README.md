@@ -24,3 +24,11 @@ Los datos se guardan en memoria.
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `npm run dev` (puerto 3000)
+
+## Partidos
+
+- `POST /partidos`: carga un partido (`fecha`, `local`, `visitante`; goles opcionales, ambos o ninguno). Responde 201 con el partido y su `id`, o 400 con `{ "error": "..." }`.
+- `GET /equipos/:id/partidos`: lista los partidos del equipo ordenados por fecha. Responde 404 si el equipo no existe.
+- Los partidos viven en memoria y se reinician con el servidor.
+- Probarlo: `npm run dev` y, en otra terminal, `curl -X POST localhost:3000/partidos -H "Content-Type: application/json" -d '{"fecha":4,"local":"camba-cua","visitante":"river"}'` y luego `curl localhost:3000/equipos/camba-cua/partidos`.
+- Tests: `npm test` y `npm run e2e`. La spec está en `specs/partidos/`.
