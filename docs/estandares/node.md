@@ -4,16 +4,16 @@ Stack: Express, TypeScript, Vitest. Además de [general.md](general.md).
 
 ## Nombres
 
-| Qué | Formato | Ejemplo |
-|---|---|---|
-| Archivos de código | `camelCase.ts` | `tabla.ts` |
-| Rutas | `<recurso>.routes.ts` | `equipos.routes.ts` |
-| Test | `tests/<tema>.test.ts` | `equipos.test.ts` |
-| E2E | `e2e/<tema>.e2e.test.ts` | `equipos.e2e.test.ts` |
-| Variables y funciones | `camelCase` | `buscarEquipo` |
-| Tipos | `PascalCase` | `Partido` |
-| Constantes | `UPPER_SNAKE_CASE` | `PUERTO_POR_DEFECTO` |
-| URLs | plural, minúscula, sin verbos | `/equipos`, `/partidos` |
+| Qué                   | Formato                       | Ejemplo                 |
+| --------------------- | ----------------------------- | ----------------------- |
+| Archivos de código    | `camelCase.ts`                | `tabla.ts`              |
+| Rutas                 | `<recurso>.routes.ts`         | `equipos.routes.ts`     |
+| Test                  | `tests/<tema>.test.ts`        | `equipos.test.ts`       |
+| E2E                   | `e2e/<tema>.e2e.test.ts`      | `equipos.e2e.test.ts`   |
+| Variables y funciones | `camelCase`                   | `buscarEquipo`          |
+| Tipos                 | `PascalCase`                  | `Partido`               |
+| Constantes            | `UPPER_SNAKE_CASE`            | `PUERTO_POR_DEFECTO`    |
+| URLs                  | plural, minúscula, sin verbos | `/equipos`, `/partidos` |
 
 ## Arquitectura
 
@@ -47,3 +47,26 @@ e2e/            servidor levantado de verdad
 
 - Vitest + supertest contra `app`, sin abrir puerto.
 - Comandos: `npm test`, `npm run e2e`.
+
+## Reglas agregadas
+
+### Archivos
+
+- Excepción a `<recurso>.routes.ts`: en tareas chicas las rutas van en `src/app.ts`,
+  junto a `GET /equipos`. Así se respeta un archivo de código por tarea y no hay
+  import circular con `fixture`.
+
+### Errores
+
+- Todo error responde `{ "error": "mensaje" }` y el mensaje dice qué campo falló.
+- Los mensajes viven en constantes (`ERROR_EQUIPO_INEXISTENTE`), no dentro del handler.
+
+### Tests
+
+- Cada test deja `fixture` como lo encontró: se restaura en `beforeEach`.
+- Nombre: `CA-<n>: dado ..., cuando ..., entonces ...`.
+
+### Commits (los hace la persona)
+
+- Un commit por fase, con prefijo: `docs:` spec y estándares, `test:` tests en rojo
+  y E2E, `feat:` código en verde.
