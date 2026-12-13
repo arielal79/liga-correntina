@@ -8,6 +8,6 @@ Los unitarios se escriben **antes** del código (T1). Los E2E se escriben **desp
 
 - [x] T1 **Rojo** (testeador): un test por criterio (CA-1 a CA-4) en `TarjetaPartido.test.tsx`. Correr: tienen que fallar por falta de funcionalidad.
 - [x] T2 **Verde** (codeador): código mínimo en `TarjetaPartido.tsx` (y montarlo en `App.tsx`). Correr: pasan los unitarios. Decir cómo probarlo a mano (menos de 5 líneas).
-- [ ] T3 **Prueba humana** (persona): prueba a mano y da el OK. **PARAR hasta el OK.** Solo la persona marca esta tarea.
-- [ ] T4 **E2E** (testeador): una prueba por historia (HU-1) en `e2e/partidos.spec.ts`. Correr: pasan.
+- [x] T3 **Prueba humana** (persona): prueba a mano y da el OK. **PARAR hasta el OK.** Solo la persona marca esta tarea.
+- [x] T4 **E2E** (testeador): una prueba por historia (HU-1) en `e2e/partidos.spec.ts`. Correr: pasan.
 - [ ] T5 **Cierre y documentación** (codeador): agregar al `README.md` del módulo, en pocas líneas, qué hace lo nuevo y cómo probarlo. Cambiar el estado de `spec.md` a `implementada`. Resumen final: criterios e historias que pasan (menos de 8 líneas).
