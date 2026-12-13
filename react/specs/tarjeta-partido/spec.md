@@ -1,7 +1,7 @@
 # Tarjeta de partido
 
 **Módulo:** react
-**Estado:** aprobada
+**Estado:** implementada
 
 ## Problema
 Los partidos no se ven en la portada. Hay que mostrarlos en tarjetas, y que se note quién ganó.
